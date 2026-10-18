@@ -249,13 +249,13 @@ public static class ChatSlashAutocomplete
     private static bool TryResolveCompletionRoute(
         string body,
         SlashCompletionKind completionKind,
-        out SlashRouteEntry route,
+        out CatalogRouteEntry route,
         out string argPrefix)
     {
         route = default;
         argPrefix = "";
 
-        SlashRouteEntry? best = null;
+        CatalogRouteEntry? best = null;
         var bestLen = -1;
 
         foreach (var candidate in IntentSlashCatalog.SlashRoutes.Values)

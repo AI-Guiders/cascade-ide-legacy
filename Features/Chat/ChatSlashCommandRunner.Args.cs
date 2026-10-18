@@ -9,7 +9,7 @@ namespace CascadeIDE.Features.Chat;
 public sealed partial class ChatSlashCommandRunner
 {
     private bool TryBuildPathArgs(
-        ChatSlashCommandDescriptor descriptor,
+        ChatCommandDescriptor descriptor,
         string? argTail,
         out IReadOnlyDictionary<string, JsonElement>? args,
         out string? error)
@@ -53,7 +53,7 @@ public sealed partial class ChatSlashCommandRunner
     }
 
     private static IReadOnlyDictionary<string, JsonElement>? BuildArgs(
-        ChatSlashCommandDescriptor descriptor,
+        ChatCommandDescriptor descriptor,
         string? argTail)
     {
         if (!string.IsNullOrEmpty(descriptor.MfdPage))
@@ -138,7 +138,7 @@ public sealed partial class ChatSlashCommandRunner
     }
 
     private static string? ValidateRequiredArgs(
-        ChatSlashCommandDescriptor descriptor,
+        ChatCommandDescriptor descriptor,
         string? argTail)
     {
         if (descriptor.CommandId == IdeCommands.GitCommit && string.IsNullOrWhiteSpace(argTail))

@@ -13,7 +13,7 @@ Bundled `intent-catalog.toml` listed forge slash paths (`/forge artifact goto`, 
 After `forge_lens.connect` (or OAuth/device login with `[workspace.forge]`):
 
 1. **Fetch** `GET /api/v1/capabilities` from forge host.
-2. **Overlay** `ForgeSlashCatalogOverlay` — synthetic `SlashRouteEntry` for each command `pathAliases` starting with `/forge `.
+2. **Overlay** `ForgeSlashCatalogOverlay` — synthetic `CatalogRouteEntry` for each command `pathAliases` starting with `/forge `.
 3. **Merge** in `SlashLineResolver` / `ChatSlashCommandCatalog`: bundled TOML + overlay; overlay wins on `/forge *` prefix when active.
 4. **Execute** most forge commands via `POST /api/v1/commands/execute` (`ForgeCommandExecuteClient`).
 5. **Exception:** `forge.artifact.goto` — slash path from overlay, execution stays **local** CIDE MCP (`forge.artifact.goto`, was `forge_lens.open`) for browser + code-tail navigation.

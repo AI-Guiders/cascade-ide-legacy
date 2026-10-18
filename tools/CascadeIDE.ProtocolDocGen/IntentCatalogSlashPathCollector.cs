@@ -216,7 +216,7 @@ internal static class SlashRouteCatalogPathsEmitter
         sb.AppendLine("    }");
         sb.AppendLine("}");
         sb.AppendLine();
-        sb.AppendLine("/// <summary>Зеркало <see cref=\"CascadeIDE.Features.Chat.SlashArgTailKind\"/> (значения 0/1/2).</summary>");
+        sb.AppendLine("/// <summary>Зеркало <see cref=\"CascadeIDE.Features.Chat.CommandArgTailKind\"/> (значения 0/1/2).</summary>");
         sb.AppendLine("internal enum SlashRouteArgTailKind : byte");
         sb.AppendLine("{");
         sb.AppendLine("    None = 0,");

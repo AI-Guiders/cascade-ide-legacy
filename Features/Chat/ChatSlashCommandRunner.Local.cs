@@ -15,7 +15,7 @@ public sealed partial class ChatSlashCommandRunner
     }
 
     private ChatSlashCommandRunResult RunLocalReport(
-        ChatSlashCommandDescriptor descriptor,
+        ChatCommandDescriptor descriptor,
         string displayPath,
         string? argsTail)
     {
@@ -26,7 +26,7 @@ public sealed partial class ChatSlashCommandRunner
     }
 
     private ChatSlashCommandRunResult RunLocalIntercom(
-        ChatSlashCommandDescriptor descriptor,
+        ChatCommandDescriptor descriptor,
         string displayPath,
         string? argsTail)
     {
@@ -80,7 +80,7 @@ public sealed partial class ChatSlashCommandRunner
     }
 
     private async Task<ChatSlashCommandRunResult> RunLocalAgentAsync(
-        ChatSlashCommandDescriptor descriptor,
+        ChatCommandDescriptor descriptor,
         string displayPath,
         string? argsTail,
         CancellationToken cancellationToken)

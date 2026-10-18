@@ -10,7 +10,7 @@ namespace CascadeIDE.Features.Chat;
 public sealed partial class ChatSlashCommandRunner
 {
     private async Task<ChatSlashCommandRunResult> RunForgeAsync(
-        ChatSlashCommandDescriptor descriptor,
+        ChatCommandDescriptor descriptor,
         string displayPath,
         string? argsTail,
         CancellationToken cancellationToken)

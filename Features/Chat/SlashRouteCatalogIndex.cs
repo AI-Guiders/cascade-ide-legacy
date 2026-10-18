@@ -9,7 +9,7 @@ internal static class SlashRouteCatalogIndex
 {
     private static readonly Lazy<Snapshot> Lazy = new(static () => Build(IntentSlashCatalog.SlashRoutes));
 
-    public static bool TryGetRoute(string slashPath, out SlashRouteEntry route)
+    public static bool TryGetRoute(string slashPath, out CatalogRouteEntry route)
     {
         if (Lazy.Value.ByPath.TryGetValue(IntentSlashCatalog.NormalizeSlashPath(slashPath), out route))
             return true;
@@ -25,26 +25,26 @@ internal static class SlashRouteCatalogIndex
         return Lazy.Value.IntercomInnerVerbs.Contains((group.ToLowerInvariant(), verb.ToLowerInvariant()));
     }
 
-    public static SlashArgTailKind GetArgTailKind(string slashPath)
+    public static CommandArgTailKind GetArgTailKind(string slashPath)
     {
         if (CascadeIDE.Features.Forge.Infrastructure.ForgeSlashCatalogOverlay.TryGetRoute(slashPath, out var overlayRoute))
-            return overlayRoute.ArgTailKindExplicit ?? SlashArgTailKind.None;
+            return overlayRoute.ArgTailKindExplicit ?? CommandArgTailKind.None;
 
         var key = IntentSlashCatalog.NormalizeSlashPath(slashPath);
         if (SlashRouteCatalogPathsGenerated.TryGetArgTailKind(key, out var generated))
-            return (SlashArgTailKind)generated;
+            return (CommandArgTailKind)generated;
 
         if (Lazy.Value.ArgTailKind.TryGetValue(key, out var kind))
             return kind;
 
-        return SlashArgTailKind.None;
+        return CommandArgTailKind.None;
     }
 
     public static bool RouteRequiresArgTail(string slashPath) =>
-        GetArgTailKind(slashPath) == SlashArgTailKind.Required;
+        GetArgTailKind(slashPath) == CommandArgTailKind.Required;
 
     public static bool AcceptsOptionalArgTail(string slashPath) =>
-        GetArgTailKind(slashPath) == SlashArgTailKind.Optional;
+        GetArgTailKind(slashPath) == CommandArgTailKind.Optional;
 
     public static bool TryGetIntercomHandler(string slashPath, out string? handlerId)
     {
@@ -56,11 +56,11 @@ internal static class SlashRouteCatalogIndex
         return !string.IsNullOrWhiteSpace(handlerId);
     }
 
-    private static Snapshot Build(IReadOnlyDictionary<string, SlashRouteEntry> routes)
+    private static Snapshot Build(IReadOnlyDictionary<string, CatalogRouteEntry> routes)
     {
-        var byPath = new Dictionary<string, SlashRouteEntry>(routes, StringComparer.OrdinalIgnoreCase);
+        var byPath = new Dictionary<string, CatalogRouteEntry>(routes, StringComparer.OrdinalIgnoreCase);
         var intercomVerbs = new HashSet<(string Group, string Verb)>();
-        var argTailKind = new Dictionary<string, SlashArgTailKind>(StringComparer.OrdinalIgnoreCase);
+        var argTailKind = new Dictionary<string, CommandArgTailKind>(StringComparer.OrdinalIgnoreCase);
         var paths = routes.Keys.OrderBy(static p => p.Length).ToList();
 
         foreach (var path in paths)
@@ -88,31 +88,31 @@ internal static class SlashRouteCatalogIndex
     }
 
     /// <summary>Fallback, если в TOML нет <c>arg_tail</c> (ADR 0150: в bundled catalog — всегда явно).</summary>
-    private static SlashArgTailKind inferArgTailKind(
+    private static CommandArgTailKind inferArgTailKind(
         string path,
-        IReadOnlyDictionary<string, SlashRouteEntry> byPath,
+        IReadOnlyDictionary<string, CatalogRouteEntry> byPath,
         IReadOnlyList<string> allPaths)
     {
         if (!byPath.TryGetValue(path, out var route))
-            return SlashArgTailKind.None;
+            return CommandArgTailKind.None;
 
         if (route.ArgTailKindExplicit is { } explicitKind)
             return explicitKind;
 
         if (route.AutoRunOnCommit && !route.AutoRunRequiresArgs)
-            return SlashArgTailKind.None;
+            return CommandArgTailKind.None;
 
         if (route.Completion != SlashCompletionKind.None)
-            return SlashArgTailKind.Required;
+            return CommandArgTailKind.Required;
 
         var prefix = path + " ";
         if (allPaths.Any(p => p.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
-            return SlashArgTailKind.Required;
+            return CommandArgTailKind.Required;
 
         if (path.EndsWith(" open", StringComparison.OrdinalIgnoreCase)
             && !path.Contains("dialog", StringComparison.OrdinalIgnoreCase))
         {
-            return SlashArgTailKind.Required;
+            return CommandArgTailKind.Required;
         }
 
         if (!string.IsNullOrWhiteSpace(route.CommandId)
@@ -120,14 +120,14 @@ internal static class SlashRouteCatalogIndex
             && args.Length > 0
             && args.All(static a => !a.Required))
         {
-            return SlashArgTailKind.Optional;
+            return CommandArgTailKind.Optional;
         }
 
-        return SlashArgTailKind.None;
+        return CommandArgTailKind.None;
     }
 
     private sealed record Snapshot(
-        Dictionary<string, SlashRouteEntry> ByPath,
+        Dictionary<string, CatalogRouteEntry> ByPath,
         HashSet<(string Group, string Verb)> IntercomInnerVerbs,
-        Dictionary<string, SlashArgTailKind> ArgTailKind);
+        Dictionary<string, CommandArgTailKind> ArgTailKind);
 }

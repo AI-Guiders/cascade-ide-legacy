@@ -25,12 +25,12 @@ public static class GlassSlashCatalog
         string pathPrefix,
         int limit);
 
-    static readonly Lazy<SlashCatalogIndex> SlashCatalog = new(BuildSlashCatalog);
+    static readonly Lazy<CommandCatalogIndex> SlashCatalog = new(BuildSlashCatalog);
 
-    static SlashCatalogIndex BuildSlashCatalog() =>
-        SlashCatalogIndex.FromDescriptors(Commands.Select(ToDescriptor));
+    static CommandCatalogIndex BuildSlashCatalog() =>
+        CommandCatalogIndex.FromDescriptors(Commands.Select(ToDescriptor));
 
-    static SlashCommandDescriptor ToDescriptor(Command cmd) =>
+    static CommandDescriptor ToDescriptor(Command cmd) =>
         new()
         {
             Domain = "",

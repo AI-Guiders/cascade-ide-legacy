@@ -73,15 +73,15 @@ public readonly record struct TailWireClassEntry(string Id, TailWireKind Kind, s
 public sealed record IntentMelodyCatalogSnapshot(
     IReadOnlyDictionary<string, MelodyRootEntry> Roots,
     IReadOnlyDictionary<string, TailWireClassEntry> TailWireClasses,
-    IReadOnlyDictionary<string, SlashRouteEntry> SlashRoutes);
+    IReadOnlyDictionary<string, CatalogRouteEntry> SlashRoutes);
 
 public static class IntentSlashCatalog
 {
     /// <inheritdoc cref="IntentMelodyAliases.GetCatalogSnapshot"/>
-    public static IReadOnlyDictionary<string, SlashRouteEntry> SlashRoutes =>
+    public static IReadOnlyDictionary<string, CatalogRouteEntry> SlashRoutes =>
         IntentMelodyAliases.GetCatalogSnapshot().SlashRoutes;
 
-    public static bool TryGetRoute(string slashPath, out SlashRouteEntry entry)
+    public static bool TryGetRoute(string slashPath, out CatalogRouteEntry entry)
     {
         var key = NormalizeSlashPath(slashPath);
         return SlashRoutes.TryGetValue(key, out entry);

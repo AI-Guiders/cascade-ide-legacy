@@ -5,7 +5,7 @@ using CascadeIDE.Models.Intercom;
 namespace CascadeIDE.Features.Chat;
 
 /// <summary>Слэш-путь → <see cref="Services.IdeCommands"/> (ADR 0119).</summary>
-public sealed record ChatSlashCommandDescriptor(
+public sealed record ChatCommandDescriptor(
     string SlashPath,
     string CommandId,
     string Help,

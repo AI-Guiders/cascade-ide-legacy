@@ -17,6 +17,8 @@ public sealed class EditorLanguageSupportTests
     [InlineData(@"C:\repo\View.axaml", "xml")]
     [InlineData(@"C:\repo\Program.cs", "csharp")]
     [InlineData(@"C:\repo\readme.md", "markdown")]
+    [InlineData(@"C:\repo\book\main.tex", "latex")]
+    [InlineData(@"C:\repo\book\refs.bib", "latex")]
     public void GetMonacoLanguageId_MapsProjectAndMarkupFiles(string path, string expected) =>
         Assert.Equal(expected, EditorLanguageSupport.GetMonacoLanguageId(path));
 

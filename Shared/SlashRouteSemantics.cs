@@ -7,13 +7,13 @@ public readonly record struct SlashSemanticFields(
     string Domain,
     string Object,
     string Intent,
-    SlashPathRole PathRole = SlashPathRole.Canonical)
+    CatalogPathRole PathRole = CatalogPathRole.Canonical)
 {
     public bool DomainOmittedInPath =>
-        PathRole == SlashPathRole.Alias && !string.IsNullOrEmpty(Domain);
+        PathRole == CatalogPathRole.Alias && !string.IsNullOrEmpty(Domain);
 }
 
-public enum SlashPathRole
+public enum CatalogPathRole
 {
     Canonical,
     Alias,
@@ -29,16 +29,16 @@ public static class SlashRouteSemantics
     {
         var segs = SplitPath(slashPath);
         if (segs.Count == 0)
-            return new("", "", "", SlashPathRole.Canonical);
+            return new("", "", "", CatalogPathRole.Canonical);
 
         if (segs.Count == 1)
-            return new(segs[0], "", "", SlashPathRole.Canonical);
+            return new(segs[0], "", "", CatalogPathRole.Canonical);
 
         if (segs.Count == 2 && SolutionElisionObjects.Contains(segs[0]))
-            return new("solution", segs[0], segs[1], SlashPathRole.Alias);
+            return new("solution", segs[0], segs[1], CatalogPathRole.Alias);
 
         if (segs[0].Equals("anchor", StringComparison.OrdinalIgnoreCase))
-            return new("intercom", "anchor", segs[1], SlashPathRole.Alias);
+            return new("intercom", "anchor", segs[1], CatalogPathRole.Alias);
 
         return segs[0].ToLowerInvariant() switch
         {
@@ -52,8 +52,8 @@ public static class SlashRouteSemantics
                 or "events" or "workspace" or "settings" or "readiness" or "index" or "tests" or "ide"
                 => resolveDomainIntent(segs),
             _ => segs.Count >= 3
-                ? new(segs[0], segs[1], joinTail(segs, 2), SlashPathRole.Canonical)
-                : new(segs[0], "", segs[1], SlashPathRole.Canonical),
+                ? new(segs[0], segs[1], joinTail(segs, 2), CatalogPathRole.Canonical)
+                : new(segs[0], "", segs[1], CatalogPathRole.Canonical),
         };
     }
 
@@ -87,18 +87,18 @@ public static class SlashRouteSemantics
             if (tokenPresentInPath(token, segs))
                 continue;
 
-            if (fields.PathRole == SlashPathRole.Alias
+            if (fields.PathRole == CatalogPathRole.Alias
                 && token.Equals("project", StringComparison.OrdinalIgnoreCase)
                 && fields.Intent.Equals("new", StringComparison.OrdinalIgnoreCase)
                 && segs.Any(s => s.Equals("new", StringComparison.OrdinalIgnoreCase)))
                 continue;
 
-            if (fields.PathRole == SlashPathRole.Alias
+            if (fields.PathRole == CatalogPathRole.Alias
                 && fields.DomainOmittedInPath
                 && token.Equals(fields.Domain, StringComparison.OrdinalIgnoreCase))
                 continue;
 
-            if (fields.PathRole == SlashPathRole.Alias
+            if (fields.PathRole == CatalogPathRole.Alias
                 && fields.Intent.Equals("set", StringComparison.OrdinalIgnoreCase)
                 && fields.Object.Equals("type", StringComparison.OrdinalIgnoreCase)
                 && token.Equals("set", StringComparison.OrdinalIgnoreCase))
@@ -206,7 +206,7 @@ public static class SlashRouteSemantics
 
     private static bool isDomainOmittedAlias(SlashSemanticFields fields, string slashPath)
     {
-        if (fields.PathRole != SlashPathRole.Alias)
+        if (fields.PathRole != CatalogPathRole.Alias)
             return false;
 
         var canonical = BuildCanonicalPath(fields.Domain, fields.Object, fields.Intent);
@@ -220,67 +220,67 @@ public static class SlashRouteSemantics
             var second = segs[1];
             if (second.Equals("overview", StringComparison.OrdinalIgnoreCase)
                 || second.Equals("show", StringComparison.OrdinalIgnoreCase))
-                return new("intercom", "", second, SlashPathRole.Canonical);
+                return new("intercom", "", second, CatalogPathRole.Canonical);
 
-            return new("intercom", "", second, SlashPathRole.Canonical);
+            return new("intercom", "", second, CatalogPathRole.Canonical);
         }
 
         if (segs.Count == 3)
-            return new("intercom", segs[1], segs[2], SlashPathRole.Canonical);
+            return new("intercom", segs[1], segs[2], CatalogPathRole.Canonical);
 
         if (segs.Count >= 4)
-            return new("intercom", segs[1], joinTail(segs, 2), SlashPathRole.Canonical);
+            return new("intercom", segs[1], joinTail(segs, 2), CatalogPathRole.Canonical);
 
-        return new("intercom", segs[1], joinTail(segs, 2), SlashPathRole.Canonical);
+        return new("intercom", segs[1], joinTail(segs, 2), CatalogPathRole.Canonical);
     }
 
     private static SlashSemanticFields resolveSolution(IReadOnlyList<string> segs)
     {
         if (segs.Count == 2)
-            return new("solution", "", segs[1], SlashPathRole.Canonical);
+            return new("solution", "", segs[1], CatalogPathRole.Canonical);
 
         if (segs.Count >= 3 && segs[1].Equals("new", StringComparison.OrdinalIgnoreCase))
-            return new("solution", "project", "new", SlashPathRole.Alias);
+            return new("solution", "project", "new", CatalogPathRole.Alias);
 
         if (segs.Count >= 3 && segs[1].Equals("explorer", StringComparison.OrdinalIgnoreCase))
-            return new("solution", "explorer", segs[2], SlashPathRole.Canonical);
+            return new("solution", "explorer", segs[2], CatalogPathRole.Canonical);
 
-        return new("solution", segs[1], joinTail(segs, 2), SlashPathRole.Canonical);
+        return new("solution", segs[1], joinTail(segs, 2), CatalogPathRole.Canonical);
     }
 
     private static SlashSemanticFields resolveEditor(IReadOnlyList<string> segs)
     {
         if (segs.Count == 2)
-            return new("editor", "", segs[1], SlashPathRole.Canonical);
+            return new("editor", "", segs[1], CatalogPathRole.Canonical);
 
         if (segs.Count == 3 && segs[1].Equals("line", StringComparison.OrdinalIgnoreCase))
-            return new("editor", "line", segs[2], SlashPathRole.Canonical);
+            return new("editor", "line", segs[2], CatalogPathRole.Canonical);
 
         if (segs.Count == 3 && (segs[1].Equals("select", StringComparison.OrdinalIgnoreCase)
                                 || segs[1].Equals("reveal", StringComparison.OrdinalIgnoreCase)))
-            return new("editor", "code", segs[1], SlashPathRole.Canonical);
+            return new("editor", "code", segs[1], CatalogPathRole.Canonical);
 
         if (segs.Count == 3 && segs[1].Equals("layout", StringComparison.OrdinalIgnoreCase))
-            return new("editor", "layout", segs[2], SlashPathRole.Canonical);
+            return new("editor", "layout", segs[2], CatalogPathRole.Canonical);
 
-        return new("editor", segs[1], joinTail(segs, 2), SlashPathRole.Canonical);
+        return new("editor", segs[1], joinTail(segs, 2), CatalogPathRole.Canonical);
     }
 
     private static SlashSemanticFields resolveMap(IReadOnlyList<string> segs, string? mapLevel)
     {
         if (segs.Count >= 3 && segs[1].Equals("type", StringComparison.OrdinalIgnoreCase))
-            return new("map", "type", "set", SlashPathRole.Alias);
+            return new("map", "type", "set", CatalogPathRole.Alias);
 
         if (segs.Count == 3 && segs[1].Equals("cycle", StringComparison.OrdinalIgnoreCase))
-            return new("map", "cycle", segs[2], SlashPathRole.Canonical);
+            return new("map", "cycle", segs[2], CatalogPathRole.Canonical);
 
-        return new("map", segs[1], joinTail(segs, 2), SlashPathRole.Canonical);
+        return new("map", segs[1], joinTail(segs, 2), CatalogPathRole.Canonical);
     }
 
     private static SlashSemanticFields resolveDomainIntent(IReadOnlyList<string> segs) =>
         segs.Count == 2
-            ? new(segs[0], "", segs[1], SlashPathRole.Canonical)
-            : new(segs[0], segs[1], joinTail(segs, 2), SlashPathRole.Canonical);
+            ? new(segs[0], "", segs[1], CatalogPathRole.Canonical)
+            : new(segs[0], segs[1], joinTail(segs, 2), CatalogPathRole.Canonical);
 
     private static string joinTail(IReadOnlyList<string> segs, int start)
     {

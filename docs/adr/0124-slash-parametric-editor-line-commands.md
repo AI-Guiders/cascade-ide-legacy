@@ -100,7 +100,7 @@
 ChatInput (строка с /)
   → ChatSlashCommandParser
        flat | namespace+action | namespace+action+subAction (editor line)
-  → ChatSlashCommandCatalog.TryResolve(slash path → SlashRouteEntry)
+  → ChatSlashCommandCatalog.TryResolve(slash path → CatalogRouteEntry)
   → ChatSlashCommandRunner
        if TryGetParametricRootByCommandId(command_id):
          ChatSlashParametricArgsBuilder(argsTail, wire_class, ChatSlashEditorContext)

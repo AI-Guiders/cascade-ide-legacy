@@ -5,7 +5,7 @@ using CascadeIDE.Models.Intercom;
 namespace CascadeIDE.Services;
 
 /// <summary>Форма slash (<c>/build run</c>) у <c>command_id</c> в <see cref="IntentMelodyAliases.BundledRelativePath"/> (ADR 0119).</summary>
-public readonly record struct SlashRouteEntry(
+public readonly record struct CatalogRouteEntry(
     string SlashPath,
     string CommandId,
     string Help,
@@ -20,11 +20,11 @@ public readonly record struct SlashRouteEntry(
     IntercomMessageAudience MessageAudience = IntercomMessageAudience.Channel,
     bool AutoRunOnCommit = false,
     bool AutoRunRequiresArgs = true,
-    SlashArgTailKind? ArgTailKindExplicit = null,
+    CommandArgTailKind? ArgTailKindExplicit = null,
     string Domain = "",
     string Object = "",
     string Intent = "",
-    SlashPathRole PathRole = SlashPathRole.Canonical)
+    CatalogPathRole PathRole = CatalogPathRole.Canonical)
 {
     public SlashSemanticFields SemanticFields => new(Domain, Object, Intent, PathRole);
 }

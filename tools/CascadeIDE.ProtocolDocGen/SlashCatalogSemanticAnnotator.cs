@@ -185,7 +185,7 @@ internal static class SlashCatalogSemanticAnnotator
 
     private static string[] buildInsertLines(SlashSemanticFields fields)
     {
-        var role = fields.PathRole == SlashPathRole.Alias ? "alias" : "canonical";
+        var role = fields.PathRole == CatalogPathRole.Alias ? "alias" : "canonical";
         var list = new List<string>
         {
             $"domain = \"{fields.Domain}\"",
@@ -197,7 +197,7 @@ internal static class SlashCatalogSemanticAnnotator
         if (!string.IsNullOrEmpty(fields.Intent))
             list.Add($"intent = \"{fields.Intent}\"");
 
-        if (fields.PathRole == SlashPathRole.Alias)
+        if (fields.PathRole == CatalogPathRole.Alias)
             list.Add($"path_role = \"{role}\"");
 
         return list.ToArray();

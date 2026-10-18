@@ -15,7 +15,7 @@ public static partial class ChatSlashCommandCatalog
     private static CatalogSnapshot Snapshot => SnapshotLazy.Value;
 
     /// <summary>Резолв по каноническому пути и хвосту (ADR 0150): lookup в каталоге.</summary>
-    public static bool TryResolveCanonical(string canonicalPath, string? argTail, out ChatSlashCommandDescriptor descriptor)
+    public static bool TryResolveCanonical(string canonicalPath, string? argTail, out ChatCommandDescriptor descriptor)
     {
         descriptor = null!;
         var path = IntentSlashCatalog.NormalizeSlashPath(canonicalPath);
@@ -29,7 +29,7 @@ public static partial class ChatSlashCommandCatalog
     /// <summary>Единая точка резолва строки слэша: longest-path из intent-catalog (<see cref="SlashLineResolver"/>).</summary>
     public static bool TryResolveInput(
         string? rawInput,
-        out ChatSlashCommandDescriptor descriptor,
+        out ChatCommandDescriptor descriptor,
         out string? resolvedArgTail)
     {
         descriptor = null!;
@@ -54,7 +54,7 @@ public static partial class ChatSlashCommandCatalog
     {
         return SlashRouteCatalogIndex.GetArgTailKind(slashPath) switch
         {
-            SlashArgTailKind.Required => !string.IsNullOrWhiteSpace(argTail),
+            CommandArgTailKind.Required => !string.IsNullOrWhiteSpace(argTail),
             _ => true,
         };
     }
@@ -97,7 +97,7 @@ public static partial class ChatSlashCommandCatalog
         return string.IsNullOrWhiteSpace(route.Group) ? ExtractNamespaceHead(slashPath) : route.Group;
     }
 
-    internal static string SortKeyForSuggestion(ChatSlashCommandDescriptor descriptor) =>
+    internal static string SortKeyForSuggestion(ChatCommandDescriptor descriptor) =>
         SortKey(descriptor);
 
     internal static string SortKeyForSuggestion(string slashPath) =>
@@ -105,16 +105,16 @@ public static partial class ChatSlashCommandCatalog
             ? SortKey(ToDescriptor(route))
             : slashPath;
 
-    internal static IEnumerable<ChatSlashCommandDescriptor> OrderDescriptors(
-        IEnumerable<ChatSlashCommandDescriptor> descriptors) =>
+    internal static IEnumerable<ChatCommandDescriptor> OrderDescriptors(
+        IEnumerable<ChatCommandDescriptor> descriptors) =>
         descriptors.OrderBy(SortKey, StringComparer.Ordinal);
 
-    private static string? ResolveGroup(ChatSlashCommandDescriptor descriptor) =>
+    private static string? ResolveGroup(ChatCommandDescriptor descriptor) =>
         string.IsNullOrWhiteSpace(descriptor.SlashGroup)
             ? ExtractNamespaceHead(descriptor.SlashPath)
             : descriptor.SlashGroup;
 
-    private static ChatSlashCommandDescriptor ToDescriptor(SlashRouteEntry route) =>
+    private static ChatCommandDescriptor ToDescriptor(CatalogRouteEntry route) =>
         new(
             route.SlashPath,
             route.CommandId,
@@ -129,24 +129,24 @@ public static partial class ChatSlashCommandCatalog
             route.AutoRunOnCommit,
             route.AutoRunRequiresArgs);
 
-    internal static bool TryGetRoute(string slashPath, out SlashRouteEntry route) =>
+    internal static bool TryGetRoute(string slashPath, out CatalogRouteEntry route) =>
         SlashRouteCatalogIndex.TryGetRoute(slashPath, out route);
 
-    private static IEnumerable<ChatSlashCommandDescriptor> ForgeOverlayDescriptors() =>
+    private static IEnumerable<ChatCommandDescriptor> ForgeOverlayDescriptors() =>
         CascadeIDE.Features.Forge.Infrastructure.ForgeSlashCatalogOverlay.AllRoutes.Select(ToDescriptor);
 
     private static CatalogSnapshot BuildSnapshot()
     {
         var routes = IntentSlashCatalog.SlashRoutes;
         var descriptors = routes.Values.Select(ToDescriptor).ToList();
-        var byPath = new Dictionary<string, ChatSlashCommandDescriptor>(StringComparer.OrdinalIgnoreCase);
+        var byPath = new Dictionary<string, ChatCommandDescriptor>(StringComparer.OrdinalIgnoreCase);
         foreach (var d in descriptors)
             byPath[d.SlashPath] = d;
 
         return new CatalogSnapshot(descriptors, byPath);
     }
 
-    private static string SortKey(ChatSlashCommandDescriptor descriptor)
+    private static string SortKey(ChatCommandDescriptor descriptor)
     {
         var group = ResolveGroup(descriptor) ?? "";
         return $"{group}\u001f{descriptor.SlashPath}";
@@ -163,6 +163,6 @@ public static partial class ChatSlashCommandCatalog
     }
 
     private sealed record CatalogSnapshot(
-        IReadOnlyList<ChatSlashCommandDescriptor> Descriptors,
-        Dictionary<string, ChatSlashCommandDescriptor> ByPath);
+        IReadOnlyList<ChatCommandDescriptor> Descriptors,
+        Dictionary<string, ChatCommandDescriptor> ByPath);
 }

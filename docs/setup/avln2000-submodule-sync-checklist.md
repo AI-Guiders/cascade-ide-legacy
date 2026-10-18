@@ -32,7 +32,7 @@ Root cause pattern для **родителей** `open` / workspace: `cascade-id
    - Repeat until all remotes point to the same `main` commit.
 
 3. **Update gitlink in parent repo `open`**
-   - In `Financial/software/open`:
+   - In `open`:
      - `git submodule update --init --recursive`
      - `cd cascade-ide` and checkout the synced `main` commit
      - `cd ..`
@@ -41,8 +41,8 @@ Root cause pattern для **родителей** `open` / workspace: `cascade-id
      - `git push`
 
 4. **Update gitlink in workspace root parent (if used)**
-   - In the workspace root repo (for example `PersonalCursorFolder`), bump pointer to `Financial/software/open` the same way:
-     - `git add Financial/software/open`
+   - In the workspace root repo (for example `PersonalCursorFolder`), bump pointer to `open` the same way:
+     - `git add open`
      - `git commit -m "chore(submodules): bump open"`
      - `git push`
 

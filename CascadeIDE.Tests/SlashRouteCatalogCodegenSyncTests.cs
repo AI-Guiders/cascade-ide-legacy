@@ -29,7 +29,7 @@ public sealed class SlashRouteCatalogCodegenSyncTests
         {
             Assert.True(SlashRouteCatalogPathsGenerated.TryGetArgTailKind(path, out var gen));
             var runtime = SlashRouteCatalogIndex.GetArgTailKind(path);
-            Assert.Equal(runtime, (SlashArgTailKind)gen);
+            Assert.Equal(runtime, (CommandArgTailKind)gen);
         }
     }
 

@@ -17,7 +17,7 @@ public sealed class ForgeSlashCatalogOverlayTests
     {
         ForgeSlashCatalogOverlay.ApplyForTests(
         [
-            new SlashCommandDescriptor
+            new CommandDescriptor
             {
                 Domain = "forge",
                 Object = "issue",
@@ -33,7 +33,7 @@ public sealed class ForgeSlashCatalogOverlayTests
         Assert.True(CascadeIDE.Features.Chat.SlashLineResolver.TryResolveSlashLine("/forge issue open 3", out var resolution));
         Assert.Equal("/forge issue open", resolution.CanonicalPath);
         Assert.Equal("3", resolution.ArgTail);
-        Assert.Equal(CascadeIDE.Features.Chat.SlashArgTailKind.Required, resolution.ArgTailKind);
+        Assert.Equal(CascadeIDE.Features.Chat.CommandArgTailKind.Required, resolution.ArgTailKind);
         Assert.True(resolution.IsRunnable);
     }
 
@@ -42,7 +42,7 @@ public sealed class ForgeSlashCatalogOverlayTests
     {
         ForgeSlashCatalogOverlay.ApplyForTests(
         [
-            new SlashCommandDescriptor
+            new CommandDescriptor
             {
                 Domain = "forge",
                 Object = "repo",
@@ -65,7 +65,7 @@ public sealed class ForgeSlashCatalogOverlayTests
     {
         ForgeSlashCatalogOverlay.ApplyForTests(
         [
-            new SlashCommandDescriptor
+            new CommandDescriptor
             {
                 Domain = "forge",
                 Object = "issue",
@@ -86,7 +86,7 @@ public sealed class ForgeSlashCatalogOverlayTests
     {
         ForgeSlashCatalogOverlay.ApplyForTests(
         [
-            new SlashCommandDescriptor
+            new CommandDescriptor
             {
                 Domain = "forge",
                 Object = "artifact",

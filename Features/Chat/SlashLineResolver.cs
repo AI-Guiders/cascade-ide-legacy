@@ -12,7 +12,7 @@ public static class SlashLineResolver
     public readonly record struct SlashLineResolution(
         string CanonicalPath,
         string ArgTail,
-        SlashArgTailKind ArgTailKind,
+        CommandArgTailKind ArgTailKind,
         bool IsCatalogMatch,
         bool IsExactPathMatch,
         bool EndsWithSpaceAfterPath,
@@ -20,16 +20,16 @@ public static class SlashLineResolver
     {
         public bool ShouldHideSegmentSuggestions =>
             IsCatalogMatch && (
-                (ArgTailKind == SlashArgTailKind.None && IsExactPathMatch)
-                || ArgTailKind == SlashArgTailKind.Optional && (
+                (ArgTailKind == CommandArgTailKind.None && IsExactPathMatch)
+                || ArgTailKind == CommandArgTailKind.Optional && (
                     IsExactPathMatch || EndsWithSpaceAfterPath || HasArgTailContent)
-                || (ArgTailKind == SlashArgTailKind.Required && HasArgTailContent));
+                || (ArgTailKind == CommandArgTailKind.Required && HasArgTailContent));
 
-        public bool InsertsTrailingSpaceOnCommit => ArgTailKind != SlashArgTailKind.None;
+        public bool InsertsTrailingSpaceOnCommit => ArgTailKind != CommandArgTailKind.None;
 
         public bool IsRunnable =>
             IsCatalogMatch
-            && (ArgTailKind != SlashArgTailKind.Required || !string.IsNullOrWhiteSpace(ArgTail))
+            && (ArgTailKind != CommandArgTailKind.Required || !string.IsNullOrWhiteSpace(ArgTail))
             && ChatSlashCommandCatalog.TryResolveCanonical(CanonicalPath, ArgTail, out _);
     }
 

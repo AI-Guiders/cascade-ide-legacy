@@ -6,23 +6,23 @@ namespace CascadeIDE.Tests;
 public sealed class SlashLineResolverTests
 {
     [Theory]
-    [InlineData("/intercom server start", "", SlashArgTailKind.Optional, true, true)]
-    [InlineData("/intercom server start ", "", SlashArgTailKind.Optional, true, true)]
-    [InlineData("/intercom server start http://127.0.0.1:5080", "http://127.0.0.1:5080", SlashArgTailKind.Optional, true, true)]
-    [InlineData("/intercom server status", "", SlashArgTailKind.None, true, true)]
-    [InlineData("/file open", "", SlashArgTailKind.Required, false, false)]
-    [InlineData("/file open src/Foo.cs", "src/Foo.cs", SlashArgTailKind.Required, true, true)]
-    [InlineData("/build run", "", SlashArgTailKind.None, true, true)]
-    [InlineData("/intercom topic open", "", SlashArgTailKind.Optional, true, true)]
-    [InlineData("/intercom topic open main", "main", SlashArgTailKind.Optional, true, true)]
-    [InlineData("/agent verify", "", SlashArgTailKind.Optional, true, true)]
-    [InlineData("/agent verify strict", "strict", SlashArgTailKind.Optional, true, true)]
-    [InlineData("/intercom attach selection", "", SlashArgTailKind.None, true, true)]
-    [InlineData("/portal open", "", SlashArgTailKind.Optional, true, true)]
+    [InlineData("/intercom server start", "", CommandArgTailKind.Optional, true, true)]
+    [InlineData("/intercom server start ", "", CommandArgTailKind.Optional, true, true)]
+    [InlineData("/intercom server start http://127.0.0.1:5080", "http://127.0.0.1:5080", CommandArgTailKind.Optional, true, true)]
+    [InlineData("/intercom server status", "", CommandArgTailKind.None, true, true)]
+    [InlineData("/file open", "", CommandArgTailKind.Required, false, false)]
+    [InlineData("/file open src/Foo.cs", "src/Foo.cs", CommandArgTailKind.Required, true, true)]
+    [InlineData("/build run", "", CommandArgTailKind.None, true, true)]
+    [InlineData("/intercom topic open", "", CommandArgTailKind.Optional, true, true)]
+    [InlineData("/intercom topic open main", "main", CommandArgTailKind.Optional, true, true)]
+    [InlineData("/agent verify", "", CommandArgTailKind.Optional, true, true)]
+    [InlineData("/agent verify strict", "strict", CommandArgTailKind.Optional, true, true)]
+    [InlineData("/intercom attach selection", "", CommandArgTailKind.None, true, true)]
+    [InlineData("/portal open", "", CommandArgTailKind.Optional, true, true)]
     public void ResolveSlashLine_Matrix(
         string line,
         string expectedArgTail,
-        SlashArgTailKind expectedKind,
+        CommandArgTailKind expectedKind,
         bool expectedRunnable,
         bool hideSegments)
     {
@@ -45,7 +45,7 @@ public sealed class SlashLineResolverTests
     [Fact]
     public void GetArgTailKind_ServerStart_IsOptional_FromCatalog()
     {
-        Assert.Equal(SlashArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/intercom server start"));
+        Assert.Equal(CommandArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/intercom server start"));
     }
 
     [Fact]

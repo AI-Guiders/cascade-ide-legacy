@@ -59,6 +59,18 @@ display = "Markdown"
 extensions = [".md", ".markdown"]
 
 [[languages]]
+id = "latex"
+display = "LaTeX"
+extensions = [".tex", ".latex", ".ltx", ".sty", ".cls", ".bbl", ".bst"]
+monaco = "latex"
+
+[[languages]]
+id = "bibtex"
+display = "BibTeX"
+extensions = [".bib"]
+monaco = "latex"
+
+[[languages]]
 id = "toml"
 display = "TOML"
 extensions = [".toml"]

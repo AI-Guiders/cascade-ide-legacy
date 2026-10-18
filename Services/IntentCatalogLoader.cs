@@ -40,7 +40,7 @@ internal static class IntentCatalogLoader
         string path)
     {
         var merged = new Dictionary<string, MelodyRootEntry>(StringComparer.OrdinalIgnoreCase);
-        var slashRoutes = new Dictionary<string, SlashRouteEntry>(StringComparer.OrdinalIgnoreCase);
+        var slashRoutes = new Dictionary<string, CatalogRouteEntry>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var block in root.Command!)
         {
@@ -173,7 +173,7 @@ internal static class IntentCatalogLoader
     }
 
     private static void AddSlashForm(
-        Dictionary<string, SlashRouteEntry> routes,
+        Dictionary<string, CatalogRouteEntry> routes,
         SlashFormToml row,
         string commandIdFromBlock,
         string path,
@@ -218,7 +218,7 @@ internal static class IntentCatalogLoader
         var argTailKindExplicit = ParseSlashArgTail(row.ArgTail, path, slashPath);
         var semantics = ResolveSlashSemantics(row, slashPath, mapLevel, path);
 
-        routes[slashPath] = new SlashRouteEntry(
+        routes[slashPath] = new CatalogRouteEntry(
             slashPath,
             cmdId,
             help,
@@ -281,30 +281,30 @@ internal static class IntentCatalogLoader
         return explicitFields;
     }
 
-    private static SlashPathRole ParsePathRole(string? raw, string catalogPath, string slashPath)
+    private static CatalogPathRole ParsePathRole(string? raw, string catalogPath, string slashPath)
     {
         if (string.IsNullOrWhiteSpace(raw))
-            return SlashPathRole.Canonical;
+            return CatalogPathRole.Canonical;
 
         return raw.Trim().ToLowerInvariant() switch
         {
-            "canonical" => SlashPathRole.Canonical,
-            "alias" => SlashPathRole.Alias,
+            "canonical" => CatalogPathRole.Canonical,
+            "alias" => CatalogPathRole.Alias,
             _ => throw new InvalidOperationException(
                 $"{catalogPath}: slash '{slashPath}' path_role must be canonical|alias, got '{raw}'."),
         };
     }
 
-    private static SlashArgTailKind? ParseSlashArgTail(string? argTail, string path, string slashPath)
+    private static CommandArgTailKind? ParseSlashArgTail(string? argTail, string path, string slashPath)
     {
         if (string.IsNullOrWhiteSpace(argTail))
             return null;
 
         return argTail.Trim().ToLowerInvariant() switch
         {
-            "none" => SlashArgTailKind.None,
-            "optional" => SlashArgTailKind.Optional,
-            "required" => SlashArgTailKind.Required,
+            "none" => CommandArgTailKind.None,
+            "optional" => CommandArgTailKind.Optional,
+            "required" => CommandArgTailKind.Required,
             _ => throw new InvalidOperationException(
                 $"{path}: slash '{slashPath}' arg_tail must be none|optional|required, got '{argTail}'."),
         };

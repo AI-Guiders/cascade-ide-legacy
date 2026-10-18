@@ -16,7 +16,7 @@ public static class ForgeCapabilitiesClient
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
     };
 
-    public static async Task<IReadOnlyList<SlashCommandDescriptor>> FetchCommandsAsync(
+    public static async Task<IReadOnlyList<CommandDescriptor>> FetchCommandsAsync(
         string baseUrl,
         string? apiToken,
         CancellationToken cancellationToken = default)
@@ -37,10 +37,10 @@ public static class ForgeCapabilitiesClient
             return [];
         }
 
-        var list = new List<SlashCommandDescriptor>(commandsElement.GetArrayLength());
+        var list = new List<CommandDescriptor>(commandsElement.GetArrayLength());
         foreach (var item in commandsElement.EnumerateArray())
         {
-            var command = item.Deserialize<SlashCommandDescriptor>(JsonOptions);
+            var command = item.Deserialize<CommandDescriptor>(JsonOptions);
             if (command is null || string.IsNullOrWhiteSpace(command.CommandId))
                 continue;
             list.Add(command);

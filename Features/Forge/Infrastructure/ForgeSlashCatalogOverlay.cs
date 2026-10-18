@@ -11,9 +11,9 @@ public static class ForgeSlashCatalogOverlay
 {
     private static readonly object Gate = new();
     private static string? _baseUrl;
-    private static SlashCatalogIndex _catalog = SlashCatalogIndex.Empty;
-    private static Dictionary<string, CascadeIDE.Services.SlashRouteEntry> _routes = new(StringComparer.OrdinalIgnoreCase);
-    private static Dictionary<string, ChatSlashCommandDescriptor> _descriptors = new(StringComparer.OrdinalIgnoreCase);
+    private static CommandCatalogIndex _catalog = CommandCatalogIndex.Empty;
+    private static Dictionary<string, CascadeIDE.Services.CatalogRouteEntry> _routes = new(StringComparer.OrdinalIgnoreCase);
+    private static Dictionary<string, ChatCommandDescriptor> _descriptors = new(StringComparer.OrdinalIgnoreCase);
 
     public static bool IsActive
     {
@@ -55,20 +55,20 @@ public static class ForgeSlashCatalogOverlay
             }
 
             _baseUrl = null;
-            _catalog = SlashCatalogIndex.Empty;
-            _routes = new Dictionary<string, CascadeIDE.Services.SlashRouteEntry>(StringComparer.OrdinalIgnoreCase);
-            _descriptors = new Dictionary<string, ChatSlashCommandDescriptor>(StringComparer.OrdinalIgnoreCase);
+            _catalog = CommandCatalogIndex.Empty;
+            _routes = new Dictionary<string, CascadeIDE.Services.CatalogRouteEntry>(StringComparer.OrdinalIgnoreCase);
+            _descriptors = new Dictionary<string, ChatCommandDescriptor>(StringComparer.OrdinalIgnoreCase);
         }
     }
 
-    internal static void ApplyForTests(IReadOnlyList<SlashCommandDescriptor> commands) =>
+    internal static void ApplyForTests(IReadOnlyList<CommandDescriptor> commands) =>
         Apply("http://forge.test", commands);
 
-    internal static void Apply(string baseUrl, IReadOnlyList<SlashCommandDescriptor> commands)
+    internal static void Apply(string baseUrl, IReadOnlyList<CommandDescriptor> commands)
     {
-        var overlayDescriptors = new List<SlashCommandDescriptor>();
-        var routes = new Dictionary<string, CascadeIDE.Services.SlashRouteEntry>(StringComparer.OrdinalIgnoreCase);
-        var descriptors = new Dictionary<string, ChatSlashCommandDescriptor>(StringComparer.OrdinalIgnoreCase);
+        var overlayDescriptors = new List<CommandDescriptor>();
+        var routes = new Dictionary<string, CascadeIDE.Services.CatalogRouteEntry>(StringComparer.OrdinalIgnoreCase);
+        var descriptors = new Dictionary<string, ChatCommandDescriptor>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var command in commands)
         {
@@ -86,7 +86,7 @@ public static class ForgeSlashCatalogOverlay
             }
         }
 
-        var catalog = SlashCatalogIndex.FromDescriptors(overlayDescriptors);
+        var catalog = CommandCatalogIndex.FromDescriptors(overlayDescriptors);
 
         lock (Gate)
         {
@@ -112,7 +112,7 @@ public static class ForgeSlashCatalogOverlay
         if (tokens.Count == 0)
             return false;
 
-        SlashCatalogIndex catalog;
+        CommandCatalogIndex catalog;
         lock (Gate)
             catalog = _catalog;
 
@@ -136,27 +136,27 @@ public static class ForgeSlashCatalogOverlay
         return true;
     }
 
-    public static bool TryGetRoute(string slashPath, out CascadeIDE.Services.SlashRouteEntry route)
+    public static bool TryGetRoute(string slashPath, out CascadeIDE.Services.CatalogRouteEntry route)
     {
         lock (Gate)
             return _routes.TryGetValue(IntentSlashCatalog.NormalizeSlashPath(slashPath), out route);
     }
 
-    public static bool TryGetDescriptor(string slashPath, out ChatSlashCommandDescriptor descriptor)
+    public static bool TryGetDescriptor(string slashPath, out ChatCommandDescriptor descriptor)
     {
         lock (Gate)
             return _descriptors.TryGetValue(IntentSlashCatalog.NormalizeSlashPath(slashPath), out descriptor);
     }
 
-    public static CascadeIDE.Features.Chat.SlashArgTailKind GetArgTailKind(string slashPath)
+    public static CascadeIDE.Features.Chat.CommandArgTailKind GetArgTailKind(string slashPath)
     {
         if (!TryGetRoute(slashPath, out var route))
-            return CascadeIDE.Features.Chat.SlashArgTailKind.None;
+            return CascadeIDE.Features.Chat.CommandArgTailKind.None;
 
-        return route.ArgTailKindExplicit ?? CascadeIDE.Features.Chat.SlashArgTailKind.None;
+        return route.ArgTailKindExplicit ?? CascadeIDE.Features.Chat.CommandArgTailKind.None;
     }
 
-    internal static IEnumerable<CascadeIDE.Services.SlashRouteEntry> AllRoutes
+    internal static IEnumerable<CascadeIDE.Services.CatalogRouteEntry> AllRoutes
     {
         get
         {
@@ -165,7 +165,7 @@ public static class ForgeSlashCatalogOverlay
         }
     }
 
-    internal static IEnumerable<string> SelectCidePaths(SlashCommandDescriptor command)
+    internal static IEnumerable<string> SelectCidePaths(CommandDescriptor command)
     {
         var paths = new List<string>();
         foreach (var alias in command.PathAliases)
@@ -182,13 +182,13 @@ public static class ForgeSlashCatalogOverlay
         return [IntentSlashCatalog.NormalizeSlashPath($"/forge {obj} {command.Intent}")];
     }
 
-    internal static SlashCommandDescriptor ForCidePath(SlashCommandDescriptor source, string cideSlashPath)
+    internal static CommandDescriptor ForCidePath(CommandDescriptor source, string cideSlashPath)
     {
         var body = cideSlashPath.Trim();
         if (body.StartsWith('/'))
             body = body[1..];
 
-        return new SlashCommandDescriptor
+        return new CommandDescriptor
         {
             Domain = source.Domain,
             Object = source.Object,
@@ -208,7 +208,7 @@ public static class ForgeSlashCatalogOverlay
         };
     }
 
-    private static CascadeIDE.Services.SlashRouteEntry ToCideRoute(SlashCommandDescriptor command, string slashPath) =>
+    private static CascadeIDE.Services.CatalogRouteEntry ToCideRoute(CommandDescriptor command, string slashPath) =>
         new(
             slashPath,
             command.CommandId,
@@ -220,19 +220,19 @@ public static class ForgeSlashCatalogOverlay
             Object: command.Object,
             Intent: command.Intent);
 
-    private static ChatSlashCommandDescriptor ToChatDescriptor(CascadeIDE.Services.SlashRouteEntry route) =>
+    private static ChatCommandDescriptor ToChatDescriptor(CascadeIDE.Services.CatalogRouteEntry route) =>
         new(
-            route.SlashPath,
+            route.Path,
             route.CommandId,
             route.Help,
             route.ExecutionKind,
             SlashGroup: route.Group);
 
-    private static CascadeIDE.Features.Chat.SlashArgTailKind ToCideArgTail(AIGuiders.Platform.CommandPlane.SlashArgTailKind kind) =>
+    private static CascadeIDE.Features.Chat.CommandArgTailKind ToCideArgTail(AIGuiders.Platform.CommandPlane.CommandArgTailKind kind) =>
         kind switch
         {
-            AIGuiders.Platform.CommandPlane.SlashArgTailKind.None => CascadeIDE.Features.Chat.SlashArgTailKind.None,
-            AIGuiders.Platform.CommandPlane.SlashArgTailKind.Required => CascadeIDE.Features.Chat.SlashArgTailKind.Required,
-            _ => CascadeIDE.Features.Chat.SlashArgTailKind.Optional,
+            AIGuiders.Platform.CommandPlane.CommandArgTailKind.None => CascadeIDE.Features.Chat.CommandArgTailKind.None,
+            AIGuiders.Platform.CommandPlane.CommandArgTailKind.Required => CascadeIDE.Features.Chat.CommandArgTailKind.Required,
+            _ => CascadeIDE.Features.Chat.CommandArgTailKind.Optional,
         };
 }

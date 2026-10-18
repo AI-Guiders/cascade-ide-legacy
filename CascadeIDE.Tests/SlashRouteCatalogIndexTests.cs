@@ -33,30 +33,30 @@ public sealed class SlashRouteCatalogIndexTests
     [Fact]
     public void GetArgTailKind_TopicOpen_Optional_FromCatalog()
     {
-        Assert.Equal(SlashArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/intercom topic open"));
+        Assert.Equal(CommandArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/intercom topic open"));
     }
 
     [Fact]
     public void GetArgTailKind_AgentVerify_Optional_FromCatalog()
     {
-        Assert.Equal(SlashArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/agent verify"));
+        Assert.Equal(CommandArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/agent verify"));
     }
 
     [Fact]
     public void GetArgTailKind_AttachSelection_None_FromCatalog()
     {
-        Assert.Equal(SlashArgTailKind.None, SlashRouteCatalogIndex.GetArgTailKind("/intercom attach selection"));
+        Assert.Equal(CommandArgTailKind.None, SlashRouteCatalogIndex.GetArgTailKind("/intercom attach selection"));
     }
 
     [Fact]
     public void GetArgTailKind_ServerStart_Optional()
     {
-        Assert.Equal(SlashArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/intercom server start"));
+        Assert.Equal(CommandArgTailKind.Optional, SlashRouteCatalogIndex.GetArgTailKind("/intercom server start"));
     }
 
     [Fact]
     public void GetArgTailKind_ServerStatus_None()
     {
-        Assert.Equal(SlashArgTailKind.None, SlashRouteCatalogIndex.GetArgTailKind("/intercom server status"));
+        Assert.Equal(CommandArgTailKind.None, SlashRouteCatalogIndex.GetArgTailKind("/intercom server status"));
     }
 }

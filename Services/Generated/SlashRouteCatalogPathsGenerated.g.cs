@@ -334,7 +334,7 @@ internal static class SlashRouteCatalogPathsGenerated
     }
 }
 
-/// <summary>Зеркало <see cref="CascadeIDE.Features.Chat.SlashArgTailKind"/> (значения 0/1/2).</summary>
+/// <summary>Зеркало <see cref="CascadeIDE.Features.Chat.CommandArgTailKind"/> (значения 0/1/2).</summary>
 internal enum SlashRouteArgTailKind : byte
 {
     None = 0,

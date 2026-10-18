@@ -13,7 +13,7 @@ https://github.com/AI-Guiders/cascade-ide.git
 Bootstrap:
 
 ```powershell
-cd "d:\Experiments\Personal Cursor Folder\Financial\software\open"
+cd "d:\Experiments\Personal Cursor Folder\open"
 git submodule update --init cascade-ide
 ```
 

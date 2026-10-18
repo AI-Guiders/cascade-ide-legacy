@@ -2,6 +2,7 @@
 
 **Статус:** Accepted · Implemented (CDP 0.5.156 / ScriptableIde 0.1.55)  
 **Дата:** 2026-07-25  
+**Обновлено:** 2026-09-18 — federation §10: **emit canon** `[Kind:Nav; …]`; `Family:navigation` остаётся legacy ingest (см. guiders-fsharp audit ship-59).  
 **Обновлено:** 2026-07-25 — nested всегда `Anchor:[Family:…]`; «CodeAnchor» = речь про `Family:code`  
 **Tags:** #cdp #anchor #family #navigation #agent-comfort #equal-standing #adr #cascade-ide
 

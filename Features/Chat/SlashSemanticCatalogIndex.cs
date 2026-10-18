@@ -2,8 +2,8 @@
 using AIGuiders.Platform.CommandPlane;
 using CascadeIDE.Services;
 using CideSemanticFields = CascadeIDE.Services.SlashSemanticFields;
-using CidePathRole = CascadeIDE.Services.SlashPathRole;
-using PlatformPathRole = AIGuiders.Platform.CommandPlane.SlashPathRole;
+using CidePathRole = CascadeIDE.Services.CatalogPathRole;
+using PlatformPathRole = AIGuiders.Platform.CommandPlane.CatalogPathRole;
 using PlatformSlashLineResolver = AIGuiders.Platform.CommandPlane.SlashLineResolver;
 
 namespace CascadeIDE.Features.Chat;

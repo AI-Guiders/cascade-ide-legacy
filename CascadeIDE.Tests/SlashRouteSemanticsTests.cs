@@ -8,17 +8,17 @@ namespace CascadeIDE.Tests;
 public sealed class SlashRouteSemanticsTests
 {
     [Theory]
-    [InlineData("/build run", "solution", "build", "run", SlashPathRole.Alias)]
-    [InlineData("/intercom topic list", "intercom", "topic", "list", SlashPathRole.Canonical)]
-    [InlineData("/editor select code", "editor", "code", "select", SlashPathRole.Canonical)]
-    [InlineData("/map type file", "map", "type", "set", SlashPathRole.Alias)]
-    [InlineData("/help", "help", "", "", SlashPathRole.Canonical)]
+    [InlineData("/build run", "solution", "build", "run", CatalogPathRole.Alias)]
+    [InlineData("/intercom topic list", "intercom", "topic", "list", CatalogPathRole.Canonical)]
+    [InlineData("/editor select code", "editor", "code", "select", CatalogPathRole.Canonical)]
+    [InlineData("/map type file", "map", "type", "set", CatalogPathRole.Alias)]
+    [InlineData("/help", "help", "", "", CatalogPathRole.Canonical)]
     public void Resolve_matches_expected(
         string path,
         string domain,
         string obj,
         string intent,
-        SlashPathRole role)
+        CatalogPathRole role)
     {
         var fields = SlashRouteSemantics.Resolve(path);
         Assert.Equal(domain, fields.Domain, StringComparer.OrdinalIgnoreCase);

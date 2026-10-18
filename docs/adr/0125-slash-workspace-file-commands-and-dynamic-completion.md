@@ -166,7 +166,7 @@ completion = "workspace_files"   # новое: динамика после пр�
 | *(отсутствует)* | Только статический каталог |
 | `workspace_files` | Подсказки файлов solution/workspace по префиксу хвоста |
 
-**Не** генерировать строки TOML на каждый файл. Загрузчик (`IntentCatalogLoader`) прокидывает значение в `SlashRouteEntry`.
+**Не** генерировать строки TOML на каждый файл. Загрузчик (`IntentCatalogLoader`) прокидывает значение в `CatalogRouteEntry`.
 
 Для [0124](0124-slash-parametric-editor-line-commands.md) поле **не используется** — там parametric binders, не file list.
 
@@ -243,7 +243,7 @@ flowchart TD
 | Компонент | Назначение |
 |-----------|------------|
 | [`intent-catalog.toml`](../../IntentMelody/intent-catalog.toml) | Статические пути + `completion = workspace_files` |
-| [`SlashRouteEntry`](../../Services/SlashRouteEntry.cs) | Поле `Completion` / enum |
+| [`CatalogRouteEntry`](../../Services/CatalogRouteEntry.cs) | Поле `Completion` / enum |
 | [`IntentCatalogLoader`](../../Services/IntentCatalogLoader.cs) | Чтение `completion` |
 | [`ChatSlashAutocomplete`](../../Features/Chat/ChatSlashAutocomplete.cs) | Ветка динамики |
 | `IWorkspaceFileSlashCompletionProvider` *(новый)* | Кэш + filter по префиксу |
