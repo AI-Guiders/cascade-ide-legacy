@@ -285,6 +285,7 @@
 | [0201](0201-recall-gate-pressure-cockpit.md) | **Recall gate** pressure cockpit | Accepted |
 | [0202](0202-citizen-guest-isolation-and-ai-keys-foundation.md) | **Citizen/guest isolation + AI keys** (pointers to CDP-ADR-0025/0026) | Accepted |
 | [0203](0203-intercom-ccc-citizen-multi-session-continuity.md) | **Intercom CCC + Citizen multi-session continuity** (SSOT: CDP-ADR-0030; extends 0183) | Proposed |
+| [0206](0206-passenger-foundation-and-net11-platform-rebase.md) | **Пересадка CascadeIDE на движок Zaneris/passenger и выравнивание на net11.0** | Accepted |
 
 ## Сборка в один документ (HTML, TXT, PDF)
 
